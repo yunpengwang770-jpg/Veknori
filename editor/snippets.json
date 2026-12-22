@@ -1,0 +1,1 @@
+{"Entry point":{"prefix":"vmain","body":["fn main -> int","  ${1:0}","end"]},"Function":{"prefix":"vfn","body":["fn ${1:twice} x:int -> int","  [${2:x * 2}]","end"]}}

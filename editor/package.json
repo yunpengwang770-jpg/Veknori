@@ -1,0 +1,12 @@
+{
+  "name":"veknori","displayName":"Veknori Language","version":"0.25.0",
+  "publisher":"veknori-lab","engines":{"vscode":"^1.85.0"},
+  "description":"Syntax, snippets and local completions for Veknori Beta 1",
+  "main":"./extension.js","activationEvents":["onLanguage:veknori"],
+  "categories":["Programming Languages"],
+  "contributes":{
+    "languages":[{"id":"veknori","aliases":["Veknori"],"extensions":[".vkn"],"configuration":"./language.json"}],
+    "grammars":[{"language":"veknori","scopeName":"source.veknori","path":"./grammar.json"}],
+    "snippets":[{"language":"veknori","path":"./snippets.json"}]
+  }
+}
