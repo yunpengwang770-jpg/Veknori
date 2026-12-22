@@ -1,0 +1,31 @@
+name: Veknori beta
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - run: python -m pip install .
+      - run: veknori doctor
+      - run: python tests/beta.py veknori
+      - if: runner.os == 'macOS'
+        run: |
+          chmod +x veknori
+          python tests/smoke.py veknori
+          python tests/expressions.py
+          python atomic.py
