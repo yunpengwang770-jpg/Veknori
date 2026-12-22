@@ -8,7 +8,18 @@ def run(*args,data='',fail=False):
     p=sp.run([cli,*args],input=data,capture_output=True,encoding='utf8',timeout=60)
     if bool(p.returncode)!=fail:raise AssertionError((args,p.stdout,p.stderr))
     return p.stderr if fail else p.stdout
-with tempfile.TemporaryDirectory() as temp:
+from contextlib import contextmanager
+
+@contextmanager
+def workspace():
+    previous=Path.cwd()
+    with tempfile.TemporaryDirectory() as temp:
+        try:
+            yield temp
+        finally:
+            os.chdir(previous)
+
+with workspace() as temp:
     os.chdir(temp)
     print(run('--version').strip())
     run('init','demo')
