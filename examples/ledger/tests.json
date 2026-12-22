@@ -1,0 +1,30 @@
+[
+  {
+    "input": "",
+    "output": "records=0\nincome_cents=0\nexpense_cents=0\nnet_cents=0\n"
+  },
+  {
+    "input": "1999 -399 200 -100",
+    "output": "records=4\nincome_cents=2199\nexpense_cents=499\nnet_cents=1700\n"
+  },
+  {
+    "input": "-50\r\n-50",
+    "output": "records=2\nincome_cents=0\nexpense_cents=100\nnet_cents=-100\n"
+  },
+  {
+    "input": "0 1000000000 -1000000000",
+    "output": "records=3\nincome_cents=1000000000\nexpense_cents=1000000000\nnet_cents=0\n"
+  },
+  {
+    "input": "invalid",
+    "output": "",
+    "exit": 3,
+    "stderr": "input error\n"
+  },
+  {
+    "input": "1000000001",
+    "output": "",
+    "exit": 5,
+    "stderr": "amount out of range\n"
+  }
+]

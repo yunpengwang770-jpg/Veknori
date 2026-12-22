@@ -1,0 +1,20 @@
+# One signed integer per transaction, measured in cents.
+fn main -> int
+  0 =income 0 =expense 0 =count 0 =amount
+  hasinput while
+    read =amount
+    [amount > 1000000000] [amount < -1000000000] or if "amount out of range" fail end
+    [count >= 100000000] if "too many records" fail end
+    [amount >= 0] if
+      [income + amount] =income
+    else
+      [expense - amount] =expense
+    end
+    [count + 1] =count
+    hasinput
+  end
+  "records=" write count print
+  "income_cents=" write income print
+  "expense_cents=" write expense print
+  "net_cents=" write [income - expense]
+end
