@@ -1,0 +1,7 @@
+fn main -> int
+ 0 =n bytein =c
+ c 0 >= while
+   c 48 >= c 57 <= and if n 1 + =n end
+   bytein =c c 0 >=
+ end n
+end
