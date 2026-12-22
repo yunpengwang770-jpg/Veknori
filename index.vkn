@@ -1,0 +1,76 @@
+fn bucket key:str -> int
+ 5381 =h 0 =i key bytes =length
+ i length < while
+   h 33 * key i byteat + 262144 % =h
+   i 1 + =i i length <
+ end h
+end
+
+fn allocate -> int
+ 0 load.free.int =id
+ id 0 == if
+   1 load.free.int 1 + =id
+   1 id save.free.int
+ else
+   0 id load.next.int save.free.int
+ end id
+end
+
+fn unlink b:int prev:int id:int -> int
+ id load.next.int =following
+ prev 0 == if b following save.head.int else prev following save.next.int end
+ id 0 load.free.int save.next.int
+ 0 id save.free.int
+ id "" save.keys.text64 id "" save.values.text256 id 0 save.expiry.int
+ following
+end
+
+fn lookup key:str -> int
+ key @bucket load.head.int =id false =found
+ id 0 != while
+   id load.keys.text64 key same =found
+   found not if id load.next.int =id end
+   found not id 0 != and
+ end id
+end
+
+fn insert key:str value:str deadline:int -> int
+ key @lookup =id
+ key @bucket =b
+ id 0 == if
+   @allocate =id
+   id b load.head.int save.next.int
+   b id save.head.int
+   id key save.keys.text64
+ end
+ id value save.values.text256 id deadline save.expiry.int
+ id
+end
+
+fn remove key:str -> int
+ key @bucket =b b load.head.int =id 0 =prev 0 =found
+ id 0 != while
+   id load.keys.text64 key same if
+     b prev id @unlink =id 1 =found
+   else
+     id =prev id load.next.int =id
+   end
+   id 0 != found 0 == and
+ end found
+end
+
+fn sweep b:int now:int -> int
+ b load.head.int =id 0 =prev 0 =d 0 =removed
+ id 0 != while
+   id load.expiry.int =d
+   d 0 > d now <= and if
+     b prev id @unlink =id removed 1 + =removed
+   else
+     id =prev id load.next.int =id
+   end
+   id 0 !=
+ end removed
+end
+
+fn valueOf id:int -> str id load.values.text256 end
+fn timeOf id:int -> int id load.expiry.int end

@@ -1,0 +1,24 @@
+use index
+fn main -> int
+ "Ac" @bucket =b
+ "BB" @bucket b != "C!" @bucket b != or if "collision setup" fail end
+ "Ac" "tail" 5 @insert =a
+ "BB" "middle" 0 @insert =m
+ "C!" "head" 5 @insert =c
+ "BB" @remove 1 != if "remove" fail end
+ "Ac" @lookup a != "C!" @lookup c != or if "broken chain" fail end
+ "BB" "new" 0 @insert m != if "reuse" fail end
+ b 5 @sweep 2 != if "expiry" fail end
+ "BB" @lookup @valueOf "new" same not if "lost value" fail end
+ 0 =i 0 =id
+ i 1000000 < while
+   "Ac" "v" 0 @insert =id
+   id 0 == if "bad id" fail end
+   "Ac" @remove 1 != if "delete" fail end
+   i 1 + =i i 1000000 <
+ end
+ 1 load.free.int 3 != if "slot leak" fail end
+ 1023 42 save.test.int 1024 9 save.test.int
+ 1023 load.test.int 42 != 1024 load.test.int 9 != or if "page boundary" fail end
+ i
+end

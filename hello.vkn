@@ -1,0 +1,1 @@
+fn main -> int "Hello, Veknori!" say 0 end

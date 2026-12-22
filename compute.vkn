@@ -1,0 +1,4 @@
+fn work i:int -> int
+ i i * 7919 % 31 * 17 + 1009 %
+end
+fn main -> int read read parallel.work end

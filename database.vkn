@@ -1,0 +1,38 @@
+use index
+fn handle cmd:str key:str value:str duration:int -> int
+ clockms =now
+ key @lookup =id
+ id @timeOf =limit
+ id 0 != limit 0 == limit now > or and =present
+ 0 =deadline
+ cmd "SET" same if
+   duration 0 > if now duration + =deadline end
+   key value deadline map.put
+   "+OK" reply
+ else
+   cmd "GET" same if
+     present if id @valueOf bulk else nil end
+   else
+     cmd "DEL" same if
+       present if key map.del 1 integer else 0 integer end
+     else
+       cmd "PEXPIRE" same if
+         present if
+           duration 0 <= if key map.del else key id @valueOf now duration + map.put end
+           1 integer
+         else 0 integer end
+       else
+         cmd "PTTL" same if
+           present if
+             limit 0 == if -1 integer else limit now - integer end
+           else -2 integer end
+         else
+           cmd "PING" same if "+PONG" reply else "-ERR unknown command" reply end
+         end
+       end
+     end
+   end
+ end
+ 0
+end
+fn main -> int indexed.handle end
