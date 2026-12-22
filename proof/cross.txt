@@ -1,0 +1,8 @@
+ledger x86_64-linux-musl
+ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped
+ledger x86_64-windows-gnu
+PE32+ executable (console) x86-64, for MS Windows
+orders x86_64-linux-musl
+ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, with debug_info, not stripped
+orders x86_64-windows-gnu
+PE32+ executable (console) x86-64, for MS Windows

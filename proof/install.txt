@@ -1,0 +1,11 @@
+Veknori 0.25.0b1
+ {"python": "3.9.6", "clang": "/usr/bin/clang"}
+
+PASS init, test, build, context, patch, stale patch, location {'error': 'total.1 cout unknown word', 'kind': 'Error', 'file': 'math.vkn', 'line': 2, 'node': 'total.1'}
+PASS database build, parallel build, 6 ledger tests, 100000 transactions checked against Python records=100000
+income_cents=2511340735
+expense_cents=2495212430
+net_cents=16128305
+
+PASS existing app preserved, failing patch rejected, passing patch saved separately
+PASS precedence, division, remainder, nested calls, invalid forms, quoted brackets, legacy syntax

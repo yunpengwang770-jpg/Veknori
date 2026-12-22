@@ -1,0 +1,6 @@
+Veknori 0.25.0b1
+PASS project creation and tests
+PASS import, SHA-256 lock, modified dependency rejected
+{"tested": 4, "edit": {"id": "main.4", "old": "+", "new": "*"}, "candidate": "new.json"}
+PASS unseen input, source preserved, ambiguity and no-solution refused
+PASS malformed CSV refused, output preserved, BOM, CRLF, multiline quoted fields and 100000 orders 227268691172

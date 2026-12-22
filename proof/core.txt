@@ -1,0 +1,42 @@
+PASS uneven slices, empty range, shared pool rejected
+{"workers": 1, "sum": 50065750012, "seconds": 0.17889387499999998}
+{"workers": 4, "sum": 50065750012, "seconds": 0.11635291599999997}
+{"workers": 4, "sum": 50065750012, "seconds": 0.11753891699999997}
+{"workers": 1, "sum": 50065750012, "seconds": 0.17263316699999998}
+{"workers": 1, "sum": 50065750012, "seconds": 0.1727716669999999}
+{"workers": 4, "sum": 50065750012, "seconds": 0.11692120800000017}
+PASS 6000 MSET 6000 MGET reversed lock order; invalid key; active log refused; truncated transaction; TTL; recovery before and after compaction
+PASS MULTI isolation EXEC DISCARD invalid batch abort disconnect rollback replay compact
+1000000
+PASS rejection pool type mismatch
+PASS rejection expected int
+PASS rejection pool index out of bounds
+PASS rejection pool index out of bounds
+PASS rejection pool string too long
+PASS collision, middle removal, expiry, 1000000 insert/delete cycles, high water 3, page boundary
+PASS ASan + UBSan standalone index
+1 million operations verified, seconds 1.0502788749999998
+2 million operations verified, seconds 2.108154042
+3 million operations verified, seconds 3.103965917
+4 million operations verified, seconds 4.126594208
+5 million operations verified, seconds 5.1496703329999995
+6 million operations verified, seconds 6.166380292
+7 million operations verified, seconds 7.198179125
+8 million operations verified, seconds 8.224424708
+9 million operations verified, seconds 9.227217292
+10 million operations verified, seconds 10.232654833
+compact bytes 130000000 13000000 seconds 1.6188151249999994
+PASS post-compaction restart verified 500000
+stage 1 144451 335e1c009c9694e903e782db1dd603f3300c3ec7a6d0723fc88d3cb0d64ff733
+stage 2 144451 335e1c009c9694e903e782db1dd603f3300c3ec7a6d0723fc88d3cb0d64ff733
+stage 3 144451 335e1c009c9694e903e782db1dd603f3300c3ec7a6d0723fc88d3cb0d64ff733
+PASS digits 3
+PASS sum 25
+PASS math 52
+PASS echo 2
+PASS nested 32
+PASS native generation 1
+PASS native generation 2
+PASS native generation 3
+PASS digit count 7
+本机核心复测完成。模型与 Redis 对照需额外依赖，详见 README。

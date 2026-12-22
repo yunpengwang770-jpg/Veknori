@@ -1,0 +1,3 @@
+Installing extensions...
+Extension 'Veknori-0.25-beta1.vsix' was successfully installed.
+veknori-lab.veknori@0.25.0
