@@ -1,0 +1,25 @@
+fn main -> int
+  "orders.csv" file.read csv.parse =table
+  "config.json" file.read =config
+  config "shop" json.get json.quote =shop
+  config "discount" json.get text.int =discount
+  [discount < 0] [discount > 100] or if "invalid discount" fail end
+  table csv.rows =rows
+  [rows < 1] if "empty CSV" fail end
+  table 0 1 csv.cell "cents" same not if "expected cents" fail end
+  table 0 2 csv.cell "quantity" same not if "expected quantity" fail end
+  1 =i 0 =sum 0 =cost 0 =qty
+  [i < rows] while
+    table i csv.columns 3 != if "expected 3 columns" fail end
+    table i 1 csv.cell text.trim text.int =cost
+    table i 2 csv.cell text.trim text.int =qty
+    [cost < 0] [cost > 10000000] or [qty < 0] or [qty > 10000] or if "order out of range" fail end
+    [sum + cost * qty] =sum
+    [i + 1] =i [i < rows]
+  end
+  [sum * (100 - discount) / 100] =net
+  "{\"shop\":" shop text.join ",\"rows\":" text.join [rows - 1] text.of text.join
+  ",\"net_cents\":" text.join net text.of text.join "}" text.join =report
+  "summary.json" report file.create
+  report say net
+end
